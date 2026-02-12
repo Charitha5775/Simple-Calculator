@@ -1,0 +1,80 @@
+<html>  
+    <head>
+        <style>
+            table{
+                border-collapse:collapse;
+            }
+            button{
+                width:60px;
+                height:60px;
+                font-size:18px;
+                font-weight:bold;
+                background-color:white;
+                color:black;
+            }
+            input{
+                height:120px;
+                width:300px;
+                font-size:30px;
+                text-align:right;
+                color:white;
+                background-color:grey;
+            }
+        </style>  
+        <title> Calculator</title>
+    </head>
+    <body>
+        <h1 style="text-align: center;">Simple Calculator</h1>
+        <table border="0" align="center" cellpadding="10" cellspacing="10" bgcolor="lightgrey">
+        <th colspan="4"><input type="text" id="result"></th>
+        <tr>
+            <td><button style="color:brown;background-color:lightsalmon;" onclick="clearData()">AC</button></td>
+            <td><button style="color:brown;background-color:lightsalmon;" onclick="backspace()">C</button> </td>
+            <td><button style="color:brown;background-color:lightsalmon;" onclick="sqrt()">sqrt</button></td>
+            <td><button style="color:brown;background-color:lightsalmon;"  onclick="appendValue('/')">/</button></td>
+        </tr>
+        <tr>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('7')">7 </button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('8')">8 </button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('9')">9 </button></td>
+            <td><button style="color:brown;background-color:lightsalmon;"  onclick="appendValue('*')">x</button></td>
+        </tr>
+        <tr>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('4')">4</button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('5')">5</button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('6')">6</button></td>
+            <td><button style="color:brown;background-color:lightsalmon;" onclick="appendValue('-')">-</button></td>
+        </tr>
+        <tr>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('1')">1</button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('2')">2</button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('3')">3</button></td>
+            <td><button style="color:brown;background-color:lightsalmon;" onclick="appendValue('+')">+</button></td>
+        </tr>
+        <tr>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('%')">%</button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('0')">0</button></td>
+            <td><button style="background-color:lightgoldenrodyellow;" onclick="appendValue('.')">.</button></td>
+            <td><button style="color:white;background-color:brown;"onclick="equal()">=</button></td>
+        </tr>            
+        </th>
+        </table>
+        <script>
+            function appendValue(k){
+                document.getElementById("result").value+=k;
+            }
+            function clearData(){
+                document.getElementById("result").value=" ";
+            }
+            function backspace(){
+                document.getElementById("result").value=document.getElementById("result").value.slice(0,-1);
+            }
+            function sqrt(){
+                document.getElementById("result").value=Math.sqrt(document.getElementById("result").value);
+            }
+            function equal(){
+               document.getElementById("result").value=eval(document.getElementById("result").value)   
+            }
+        </script>
+    </body>
+</html>
